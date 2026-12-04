@@ -531,11 +531,7 @@
             ]
     };
 
-    const DEFAULT_RECORDS = [
-      { Fecha_Hora: '2026-12-04 09:15:10', ID_Modulo: 'MOD-01', Estudiante: 'Diana', Intento: 1, Puntaje: 9, Total_Preguntas: 10, Porcentaje: 0.9, Tiempo_Segundos: 145 },
-      { Fecha_Hora: '2026-12-04 09:28:45', ID_Modulo: 'MOD-01', Estudiante: 'Nicolás', Intento: 1, Puntaje: 8, Total_Preguntas: 10, Porcentaje: 0.8, Tiempo_Segundos: 180 },
-      { Fecha_Hora: '2026-12-04 10:05:12', ID_Modulo: 'MOD-01', Estudiante: 'Silvana', Intento: 1, Puntaje: 10, Total_Preguntas: 10, Porcentaje: 1, Tiempo_Segundos: 120 }
-    ];
+    const DEFAULT_RECORDS = [];
 
     let state = {
       scriptUrl: '',
@@ -1120,6 +1116,10 @@
 
       // Tabla
       const tbody = document.getElementById('ranking-table-body');
+      if (!board.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-xs text-[#8d7669]">Aún no hay entregas registradas. ¡Sé el primero en presentar la prueba!</td></tr>';
+        return;
+      }
       tbody.innerHTML = board.map((row, idx) => `
         <tr class="${row.name === state.activeStudent ? 'bg-amber-50/70 font-semibold' : ''}">
           <td class="px-4 py-3 font-bold text-[#5d4037]">#${idx + 1}</td>
